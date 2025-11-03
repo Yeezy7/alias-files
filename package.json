@@ -1,0 +1,113 @@
+{
+  "name": "alias-files",
+  "displayName": "File Alias Manager",
+  "description": "为工作区文件添加别名/备注，支持快速模板、自动同步配置文件",
+  "version": "1.0.0",
+  "license": "MIT",
+  "icon": "icon.png",
+  "publisher": "your-publisher-name",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/alias-files"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "alias",
+    "file",
+    "annotation",
+    "label",
+    "comment",
+    "note",
+    "备注",
+    "别名"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "alias-files.addAlias",
+        "title": "编辑文件别名",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "alias-files.clearAll",
+        "title": "清除所有文件别名"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "alias-files.addAlias",
+          "group": "2_workspace@1"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "alias-files.addAlias",
+          "group": "1_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "alias-files.addAlias"
+        },
+        {
+          "command": "alias-files.clearAll"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Alias Files",
+      "properties": {
+        "aliasFiles.maxDisplayLength": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 50,
+          "description": "别名的最大显示长度（0 表示不限制）。如果侧边栏较窄，建议设置为 6-10 之间。"
+        },
+        "aliasFiles.configPath": {
+          "type": "string",
+          "default": ".vscode/alias_config.json",
+          "description": "自定义别名配置文件的相对路径（相对于工作区根目录）。如 'alias_config.json' 或 'config/alias.json'。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+    "watch": "pnpm run -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "package-vsix": "pnpm run package && pnpm vsce package --no-dependencies",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.105.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.2",
+    "esbuild": "^0.25.10",
+    "eslint": "^9.36.0",
+    "typescript": "^5.9.3"
+  }
+}
