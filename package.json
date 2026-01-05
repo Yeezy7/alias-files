@@ -5,13 +5,14 @@
   "version": "1.0.0",
   "license": "MIT",
   "icon": "icon.png",
-  "publisher": "your-publisher-name",
+  "publisher": "Yeezy7",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/alias-files"
+    "url": "https://github.com/Yeezy7/alias-files"
   },
   "engines": {
-    "vscode": "^1.105.0"
+    "vscode": "^1.105.0",
+    "node": ">=20.0.0"
   },
   "categories": [
     "Other"

@@ -71,53 +71,13 @@ export function activate(context: vscode.ExtensionContext) {
 		const filePath = targetUri.fsPath;
 		const currentAlias = storage.getAlias(filePath);
 
-		// 定义常用模板
-		interface AliasTemplate {
-			label: string;
-			description: string;
-			value: string;
-		}
-
-		const templates: AliasTemplate[] = [
-			{ label: '$(edit) 自定义...', description: '输入自定义别名', value: '__custom__' },
-			{ label: '$(gear) 配置文件', description: '标记为配置文件', value: '配置文件' },
-			{ label: '$(file-text) 文档', description: '标记为文档', value: '文档' },
-			{ label: '$(star) 重要', description: '标记为重要文件', value: '重要' },
-			{ label: '$(bug) 待修复', description: '标记为待修复', value: '待修复' },
-			{ label: '$(beaker) 测试文件', description: '标记为测试文件', value: '测试文件' },
-			{ label: '$(lock) 私密', description: '标记为私密文件', value: '私密' },
-			{ label: '$(trash) 待删除', description: '标记为待删除', value: '待删除' },
-			{ label: '$(rocket) 核心', description: '标记为核心文件', value: '核心' },
-			{ label: '$(note) 临时', description: '标记为临时文件', value: '临时' }
-		];
-
-		// 显示模板选择
-		const selected = await vscode.window.showQuickPick(templates, {
-			placeHolder: currentAlias ? `当前别名: ${currentAlias}` : '选择别名模板或自定义',
-			title: '文件别名'
+		// 直接显示输入框让用户输入别名
+		const alias = await vscode.window.showInputBox({
+			prompt: '请输入文件别名/备注（留空删除别名）',
+			placeHolder: '例如：核心配置文件、重要、待修复',
+			value: currentAlias || '',
+			title: '编辑文件别名'
 		});
-
-		if (!selected) {
-			return;
-		}
-
-		let alias: string | undefined;
-
-		if (selected.value === '__custom__') {
-			// 自定义输入
-			alias = await vscode.window.showInputBox({
-				prompt: '请输入文件别名/备注（留空删除别名）',
-				placeHolder: '例如：核心配置文件',
-				value: currentAlias || ''
-			});
-		} else {
-			// 使用模板，但允许编辑
-			alias = await vscode.window.showInputBox({
-				prompt: '使用模板或修改别名（留空删除别名）',
-				placeHolder: '例如：核心配置文件',
-				value: selected.value
-			});
-		}
 
 		if (alias !== undefined) {
 			if (alias.trim().length === 0) {
